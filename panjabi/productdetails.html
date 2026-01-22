@@ -1,0 +1,409 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Product Details</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;font-family:'Hind Siliguri',sans-serif}
+    :root{--p:#f97316;--s:#ea580c;--t:#0f172a;--mut:#475569;--g:#f1f5f9;--w:#fff;--b:#e2e8f0}
+    body{background:var(--w);color:var(--t)}
+    a{color:inherit;text-decoration:none}
+    .container{width:min(1200px,92%);margin:0 auto}
+
+    /* NAV */
+    .nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter: blur(10px);border-bottom:1px solid var(--b)}
+    .nav-row{display:flex;align-items:center;justify-content:space-between;padding:14px 0;gap:10px}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:1000}
+    .logoDot{width:14px;height:14px;border-radius:999px;background:var(--p);box-shadow:0 0 0 6px rgba(249,115,22,.15)}
+    .brand span{font-size:1.2rem}
+    .nav-links{display:flex;gap:12px;align-items:center}
+    .pill{background:var(--g);border:1px solid var(--b);padding:10px 12px;border-radius:999px;font-weight:1000;cursor:pointer}
+    .link{padding:10px 12px;border-radius:12px;color:var(--mut);font-weight:900}
+    .link:hover{background:var(--g);color:var(--t)}
+    .hamb{display:none;border:1px solid var(--b);background:var(--w);padding:10px 12px;border-radius:12px;font-weight:1000;cursor:pointer}
+    .mnav{display:none;border-top:1px solid var(--b);padding:10px 0}
+    .mnav .link{display:block}
+
+    /* LAYOUT */
+    .section{padding:18px 0 28px}
+    .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:16px;align-items:start}
+
+    /* GALLERY */
+    .gallery{border:1px solid var(--b);border-radius:18px;overflow:hidden;background:var(--g)}
+    .mainImg{aspect-ratio:4/5;overflow:hidden;background:var(--g)}
+    .mainImg img{width:100%;height:100%;object-fit:cover;display:block}
+    .thumbs{display:flex;gap:10px;overflow:auto;padding:12px;background:#fff;border-top:1px solid var(--b)}
+    .thumb{flex:0 0 auto;width:70px;height:84px;border-radius:12px;overflow:hidden;border:2px solid transparent;cursor:pointer}
+    .thumb img{width:100%;height:100%;object-fit:cover}
+    .thumb.active{border-color:var(--p);box-shadow:0 8px 16px rgba(249,115,22,.18)}
+
+    /* PANEL */
+    .panel{border:1px solid var(--b);border-radius:18px;background:linear-gradient(180deg, rgba(241,245,249,.7), #fff);padding:16px}
+    .title{font-size:clamp(1.35rem, 3.2vw, 2rem);font-weight:1000;line-height:1.15}
+    .cat{margin-top:8px;color:var(--mut);font-weight:900}
+    .desc{margin-top:12px;color:var(--mut);font-weight:750;line-height:1.7}
+    .price{margin-top:14px;font-size:1.6rem;font-weight:1000;color:var(--p)}
+
+    .row{display:flex;gap:10px;align-items:center;margin-top:14px;flex-wrap:wrap}
+    .qty{width:110px;padding:10px;border-radius:12px;border:2px solid var(--b);font-weight:1000}
+
+    .btn{border:none;border-radius:14px;padding:12px 14px;cursor:pointer;font-weight:1000}
+    .btn-primary{background:var(--p);color:#fff}
+    .btn-primary:hover{background:var(--s)}
+    .btn-ghost{background:#fff;border:1px solid var(--b)}
+    .btn-ghost:hover{background:var(--g)}
+
+    .note{margin-top:12px;background:var(--g);border:1px dashed var(--b);padding:12px;border-radius:14px;color:var(--mut);font-weight:850}
+
+    /* SIZE/COLOR OPTIONS */
+    .options{display:flex;flex-wrap:wrap;gap:10px}
+    .opt{
+      background:#fff;
+      border:2px solid var(--b);
+      padding:10px 12px;
+      border-radius:999px;
+      font-weight:1000;
+      cursor:pointer;
+      transition:.2s;
+      user-select:none;
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+    }
+    .opt:hover{background:var(--g)}
+    .opt.active{
+      border-color:var(--p);
+      box-shadow:0 10px 18px rgba(249,115,22,.18);
+    }
+    .colorDot{
+      width:12px;height:12px;border-radius:999px;display:inline-block;
+      border:1px solid rgba(2,6,23,.18);
+    }
+
+    /* RELATED */
+    .hr{height:1px;background:var(--b);margin:18px 0}
+    .h2{font-size:1.2rem;font-weight:1000}
+    .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px;margin-top:14px}
+    .card{grid-column:span 3;background:#fff;border:1px solid var(--b);border-radius:16px;overflow:hidden;cursor:pointer;transition:.2s;box-shadow:0 10px 22px rgba(2,6,23,.06)}
+    .card:hover{transform:translateY(-5px)}
+    .img{aspect-ratio:4/5;overflow:hidden;background:var(--g)}
+    .img img{width:100%;height:100%;object-fit:cover;transition:.35s}
+    .card:hover img{transform:scale(1.06)}
+    .info{padding:12px}
+    .name{font-weight:1000}
+    .p{margin-top:8px;color:var(--p);font-weight:1000}
+
+    /* FOOTER */
+    .footer{background:#0b1220;color:#cbd5e1;margin-top:26px}
+    .fwrap{padding:24px 0}
+    .fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:16px}
+    .fbrand{font-weight:1000;color:#fff}
+    .fsmall{margin-top:10px;line-height:1.7;font-weight:650}
+    .flinks a{display:block;padding:6px 0;color:#cbd5e1;font-weight:800}
+    .flinks a:hover{color:#fff}
+    .copy{border-top:1px solid rgba(226,232,240,.15);padding:12px 0;font-weight:800;color:#94a3b8}
+
+    /* RESPONSIVE */
+    @media(max-width:1100px){ .card{grid-column:span 4} }
+    @media(max-width:860px){
+      .wrap{grid-template-columns:1fr}
+      .nav-links{display:none}
+      .hamb{display:inline-flex}
+      .card{grid-column:span 6}
+      .fgrid{grid-template-columns:1fr}
+      .mainImg{aspect-ratio:16/11}
+    }
+    @media(max-width:480px){
+      .card{grid-column:span 12}
+      .thumb{width:64px;height:76px}
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<div class="nav">
+  <div class="container">
+    <div class="nav-row">
+      <a class="brand" href="index.html"><span class="logoDot"></span><span>আসল পাঞ্জাবি</span></a>
+
+      <div class="nav-links">
+        <a class="link" href="index.html">Home</a>
+        <a class="link" href="checkout.html">Checkout</a>
+        <a class="link" href="admin.html">Admin</a>
+      </div>
+
+      <div style="display:flex;gap:10px;align-items:center">
+        <div class="pill" onclick="location.href='checkout.html'">🛒 Cart (<span id="cartCount">0</span>)</div>
+        <button class="hamb" id="hambBtn">☰</button>
+      </div>
+    </div>
+
+    <div class="mnav" id="mnav" style="display:none">
+      <a class="link" href="index.html">Home</a>
+      <a class="link" href="checkout.html">Checkout</a>
+      <a class="link" href="admin.html">Admin</a>
+    </div>
+  </div>
+</div>
+
+<section class="section">
+  <div class="container">
+    <div class="wrap">
+      <!-- Gallery -->
+      <div class="gallery">
+        <div class="mainImg"><img id="mainImg" src="" alt=""></div>
+        <div class="thumbs" id="thumbs"></div>
+      </div>
+
+      <!-- Panel -->
+      <div class="panel">
+        <div class="title" id="mainName">Loading...</div>
+        <div class="cat" id="mainCat"></div>
+        <div class="desc" id="mainDesc"></div>
+        <div class="price" id="mainPrice"></div>
+
+        <!-- Qty -->
+        <div class="row">
+          <label style="font-weight:1000">Qty</label>
+          <input class="qty" type="number" id="qty" value="1" min="1" />
+        </div>
+
+        <!-- Size + Color -->
+        <div class="row">
+          <div style="flex:1;min-width:160px">
+            <label style="font-weight:1000;display:block;margin-bottom:8px">Size</label>
+            <div class="options" id="sizeOptions"></div>
+          </div>
+
+          <div style="flex:1;min-width:160px">
+            <label style="font-weight:1000;display:block;margin-bottom:8px">Color</label>
+            <div class="options" id="colorOptions"></div>
+          </div>
+        </div>
+
+        <!-- Buttons -->
+        <div class="row">
+          <button class="btn btn-primary" style="flex:1" id="addBtn">Add to Cart</button>
+          <button class="btn btn-ghost" style="flex:1" onclick="location.href='checkout.html'">Go to Checkout</button>
+        </div>
+
+        <div class="note">
+          ✅ Add to cart করার পরে Checkout page এ গিয়ে তথ্য দিয়ে Submit করলে Order Admin dashboard এ যাবে।
+        </div>
+      </div>
+    </div>
+
+    <div class="hr"></div>
+
+    <div class="h2" id="relatedTitle">Related Products</div>
+    <div class="grid" id="relatedGrid"></div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container fwrap">
+    <div class="fgrid">
+      <div>
+        <div class="fbrand">আসল পাঞ্জাবি</div>
+        <div class="fsmall">স্টাইলিশ ও আরামদায়ক পাঞ্জাবি কালেকশন। অর্ডার করুন, Admin ডেলিভারি ম্যানেজ করবে।</div>
+      </div>
+      <div class="flinks">
+        <div class="fbrand">Quick Links</div>
+        <a href="index.html">Home</a>
+        <a href="checkout.html">Checkout</a>
+        <a href="admin.html">Admin</a>
+      </div>
+      <div class="flinks">
+        <div class="fbrand">Support</div>
+        <a href="#">Return Policy</a>
+        <a href="#">Delivery Info</a>
+        <a href="#">Contact</a>
+      </div>
+    </div>
+  </div>
+  <div class="container copy">© <span id="y"></span> আসল পাঞ্জাবি — All rights reserved.</div>
+</footer>
+
+<!-- REQUIRED FILES -->
+<script src="products.js"></script>
+<script src="store.js"></script>
+
+<script>
+  const params = new URLSearchParams(location.search);
+  const id = parseInt(params.get("id"), 10);
+
+  const cartCountEl = document.getElementById("cartCount");
+  const mainImg = document.getElementById("mainImg");
+  const thumbs = document.getElementById("thumbs");
+
+  const mainName = document.getElementById("mainName");
+  const mainCat  = document.getElementById("mainCat");
+  const mainDesc = document.getElementById("mainDesc");
+  const mainPrice= document.getElementById("mainPrice");
+
+  const addBtn = document.getElementById("addBtn");
+  const qtyInput = document.getElementById("qty");
+
+  const sizeOptionsEl = document.getElementById("sizeOptions");
+  const colorOptionsEl = document.getElementById("colorOptions");
+
+  const relatedGrid = document.getElementById("relatedGrid");
+  const relatedTitle = document.getElementById("relatedTitle");
+  const y = document.getElementById("y");
+
+  const hambBtn = document.getElementById("hambBtn");
+  const mnav = document.getElementById("mnav");
+
+  y.textContent = new Date().getFullYear();
+
+  hambBtn.addEventListener("click", () => {
+    mnav.style.display = (mnav.style.display === "none" ? "block" : "none");
+  });
+
+  function catLabel(cat){
+    const map = {silk:"Silk", cotton:"Cotton", embroidery:"Embroidery", wool:"Wool", designer:"Designer", traditional:"Traditional", premium:"Premium"};
+    return map[cat] || cat;
+  }
+
+  function setMain(src){
+    mainImg.src = src;
+    Array.from(thumbs.children).forEach(t => t.classList.remove("active"));
+    const active = Array.from(thumbs.children).find(t => t.getAttribute("data-src") === src);
+    if(active) active.classList.add("active");
+  }
+
+  function renderOptionButtons(container, list, type){
+    container.innerHTML = "";
+    if(!Array.isArray(list) || list.length === 0){
+      container.innerHTML = `<div style="color:var(--mut);font-weight:900">Not available</div>`;
+      return () => null;
+    }
+
+    let selected = null;
+
+    list.forEach((item, idx) => {
+      const btn = document.createElement("div");
+      btn.className = "opt" + (idx === 0 ? " active" : "");
+
+      if(type === "color"){
+        const name = typeof item === "string" ? item : item.name;
+        const code = typeof item === "string" ? null : item.code;
+        btn.innerHTML = `${code ? `<span class="colorDot" style="background:${code}"></span>` : ""}${name}`;
+        btn.dataset.value = name;
+        if(idx === 0) selected = name;
+      } else {
+        btn.textContent = item;
+        btn.dataset.value = item;
+        if(idx === 0) selected = item;
+      }
+
+      btn.onclick = () => {
+        Array.from(container.children).forEach(x => x.classList.remove("active"));
+        btn.classList.add("active");
+        selected = btn.dataset.value;
+      };
+
+      container.appendChild(btn);
+    });
+
+    return () => selected;
+  }
+
+  function render(){
+    cartCountEl.textContent = cartCount();
+
+    const product = window.PRODUCTS.find(p => p.id === id);
+
+    if(!product){
+      mainName.textContent = "Product not found!";
+      mainDesc.textContent = "index.html এ ফিরে গিয়ে আবার চেষ্টা করুন।";
+      addBtn.disabled = true;
+      return;
+    }
+
+    document.title = product.name;
+    mainName.textContent = product.name;
+    mainCat.textContent = "Category: " + catLabel(product.category);
+    mainDesc.textContent = product.description;
+    mainPrice.textContent = "৳ " + product.price;
+
+    // gallery
+    thumbs.innerHTML = "";
+    const imgs = (product.images && product.images.length) ? product.images : [];
+    imgs.forEach((src, i) => {
+      const t = document.createElement("div");
+      t.className = "thumb" + (i===0 ? " active" : "");
+      t.setAttribute("data-src", src);
+      t.innerHTML = `<img src="${src}" alt="">`;
+      t.onclick = () => setMain(src);
+      thumbs.appendChild(t);
+    });
+    if(imgs.length) setMain(imgs[0]);
+
+    // size + color
+    const sizes = product.sizes || ["S","M","L","XL"];
+    const colors = product.colors || [
+      {name:"White", code:"#ffffff"},
+      {name:"Black", code:"#111827"},
+      {name:"Orange", code:"#f97316"},
+    ];
+
+    const getSelectedSize = renderOptionButtons(sizeOptionsEl, sizes, "size");
+    const getSelectedColor = renderOptionButtons(colorOptionsEl, colors, "color");
+
+    // add to cart
+    addBtn.onclick = () => {
+      const qty = Math.max(1, parseInt(qtyInput.value || "1", 10));
+
+      const cartProduct = {
+        id: product.id,
+        name: product.name,
+        category: product.category,
+        price: product.price,
+        image: imgs[0] || "",
+        size: getSelectedSize(),
+        color: getSelectedColor()
+      };
+
+      addToCart(cartProduct, qty);
+      cartCountEl.textContent = cartCount();
+
+      alert(`✅ ${product.name}\nQty: ${qty}\nSize: ${cartProduct.size || "N/A"}\nColor: ${cartProduct.color || "N/A"}\nকার্টে যোগ হয়েছে!`);
+    };
+
+    // related
+    const related = window.PRODUCTS.filter(p => p.category === product.category && p.id !== product.id);
+    relatedTitle.textContent = `Related (${catLabel(product.category)}) Products`;
+    relatedGrid.innerHTML = "";
+
+    if(related.length === 0){
+      relatedGrid.innerHTML = `<div style="grid-column:1/-1;background:var(--g);border:1px solid var(--b);padding:14px;border-radius:14px;font-weight:1000;color:var(--mut)">এই ক্যাটাগরিতে আর কোনো প্রোডাক্ট নেই।</div>`;
+    } else {
+      related.forEach(p => {
+        const card = document.createElement("div");
+        card.className = "card";
+        const src = (p.images && p.images.length) ? p.images[0] : "";
+        card.innerHTML = `
+          <div class="img"><img src="${src}" alt="${p.name}"></div>
+          <div class="info">
+            <div class="name">${p.name}</div>
+            <div class="p">৳ ${p.price}</div>
+          </div>
+        `;
+        card.onclick = () => location.href = `productdetails.html?id=${p.id}`;
+        relatedGrid.appendChild(card);
+      });
+    }
+  }
+
+  render();
+</script>
+</body>
+</html>
